@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "MindMate — Emotion-Aware AI Well-Being Assistant",
+  "version": "1.0.0",
+  "description": "Classical AI-powered Chrome Extension for monitoring user well-being and scheduling interventions.",
+  "permissions": [
+    "storage",
+    "idle",
+    "alarms",
+    "activeTab",
+    "sidePanel",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:5000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open MindMate Dashboard",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

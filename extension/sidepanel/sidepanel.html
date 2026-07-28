@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMate — AI Well-Being Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header featuring Robot Avatar -->
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/robot_avatar.jpg" class="header-avatar" alt="MindMate Robot Avatar" />
+        <div>
+          <h1>MindMate AI</h1>
+          <p class="subtitle">Smart Well-Being Assistant</p>
+        </div>
+      </div>
+      <button id="sync-btn" class="icon-btn" title="Sync Telemetry & Update State">🔄</button>
+    </header>
+
+    <!-- Status Card -->
+    <section class="card status-card">
+      <div class="card-header">
+        <h2>Current Emotional State</h2>
+        <span id="state-badge" class="badge badge-relaxed">Relaxed</span>
+      </div>
+      <div class="status-details">
+        <p><strong>Recommended Intervention:</strong> <span id="recommendation-text">Maintain Focus</span></p>
+        <p><strong>Interrupt Decision:</strong> <span id="interrupt-text">Wait10Min</span></p>
+      </div>
+    </section>
+
+    <!-- Guided Breathing Widget -->
+    <section class="card breathing-card">
+      <h2>Guided Breathing Exercise</h2>
+      <div class="breathing-circle-container">
+        <div id="breathing-circle" class="breathing-circle">
+          <span id="breathing-text">Inhale</span>
+        </div>
+      </div>
+      <button id="toggle-breathing-btn" class="btn-primary">Start Exercise</button>
+    </section>
+
+    <!-- Smart Break Schedule -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Smart Break Schedule</h2>
+        <button id="generate-schedule-btn" class="btn-primary">Generate Schedule</button>
+      </div>
+      <div id="csp-metrics" class="metrics-row hidden">
+        <span class="tag">Optimal Constraints</span>
+        <span id="wellness-score-tag" class="tag tag-score">Wellness Score: --</span>
+      </div>
+      <div id="schedule-timeline" class="timeline-container">
+        <p class="placeholder-text">Click 'Generate Schedule' to calculate today's optimal break slots.</p>
+      </div>
+    </section>
+
+    <!-- AI Reasoning & Proof Drawer -->
+    <section class="card">
+      <div class="card-header">
+        <h2>AI Reasoning & Proof Insights</h2>
+        <button id="toggle-proof-btn" class="btn-sm">View Proof</button>
+      </div>
+      <div id="proof-container" class="proof-box hidden">
+        <p class="section-desc">Rule-Based Backward Chaining Proof Tree:</p>
+        <pre id="proof-tree-display">Click 'Sync' to generate proof trace...</pre>
+        <hr class="divider"/>
+        <p class="section-desc">Propositional Theorem Resolution Proof:</p>
+        <pre id="resolution-trace-display">Click 'Run Resolution' to evaluate theorem proof...</pre>
+        <button id="run-resolution-btn" class="btn-secondary">Run Resolution Proof</button>
+      </div>
+    </section>
+
+    <!-- Wellness Sequence Planner -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Wellness Sequence Planner</h2>
+        <button id="plan-search-btn" class="btn-secondary">Plan Sequence</button>
+      </div>
+      <div id="search-results" class="search-box">
+        <p class="placeholder-text">Click 'Plan Sequence' to generate step-by-step wellness recovery path.</p>
+      </div>
+    </section>
+
+    <!-- Voluntary Mood Check-in & Chart -->
+    <section class="card">
+      <h2>Mood Check-in & Trend</h2>
+      <div class="mood-selector">
+        <button class="mood-btn" data-mood="relaxed" title="Relaxed">😄</button>
+        <button class="mood-btn" data-mood="neutral" title="Neutral">😐</button>
+        <button class="mood-btn" data-mood="fatigued" title="Fatigued">😫</button>
+        <button class="mood-btn" data-mood="frustrated" title="Frustrated">😤</button>
+        <button class="mood-btn" data-mood="stressed" title="Stressed">😰</button>
+      </div>
+      <div class="chart-container">
+        <canvas id="mood-chart" width="300" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- Classical Chat Panel -->
+    <section class="card chat-card">
+      <h2>MindMate Assistant Chat</h2>
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg bot-msg">Hello! I am monitoring your workspace well-being in real-time. Ask me anything or request a break recommendation!</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Type a message..." />
+        <button id="send-chat-btn" class="btn-primary">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
